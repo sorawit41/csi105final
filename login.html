@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SPU NS</title>
+    <!-- ไฟล์ CSS ที่ใช้ร่วมกัน -->
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo" style="justify-content: center; margin-bottom: 20px; font-size: 32px;">SPU <span>NS</span></div>
+            <h2>ยินดีต้อนรับกลับมา</h2>
+            <p>เข้าสู่ระบบเพื่อแบ่งปันและค้นหาโน้ต</p>
+            <form id="loginForm">
+                <input type="text" id="numUsernameInput" placeholder="รหัสนักศึกษา หรือ อีเมล" required>
+                <input type="password" id="numPasswordInput" placeholder="รหัสผ่าน" required>
+                <button type="submit" class="primary-btn">เข้าสู่ระบบ</button>
+            </form>
+            <div class="login-footer">
+                ยังไม่มีบัญชีใช่ไหม? <a href="register.html">สมัครสมาชิก</a>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="main.html" style="font-size: 14px; color: var(--cadet-gray); text-decoration: underline;">กลับสู่หน้าหลัก (เป็นแขกรับเชิญ)</a>
+            </div>
+        </div>
+    </div>
+    <script src="data.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const u = document.getElementById('numUsernameInput').value.trim();
+            const p = document.getElementById('numPasswordInput').value.trim();
+            if(!u || !p) return;
+            
+            // Allow logging in with any name. If they type '1', map it to user 1 for testing.
+            const idx = parseInt(u) - 1;
+            let userObj = {
+                username: u,
+                profileImage: "https://via.placeholder.com/150/EED7DA/FE5D9F?text=" + u.charAt(0).toUpperCase(),
+                bio: "นักศึกษาที่สนุกกับการแบ่งปันความรู้ 🌸"
+            };
+
+            if(!isNaN(idx) && typeof db !== 'undefined' && db.notes && db.notes[idx]) {
+                const targetUser = db.notes[idx].user;
+                userObj.username = targetUser.username;
+                userObj.profileImage = targetUser.profileImage;
+            }
+
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('currentUser', JSON.stringify(userObj));
+            window.location.href = "main.html";
+        });
+    </script>
+</body>
+</html>

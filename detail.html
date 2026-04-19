@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content - SPU NS</title>
+  <link rel="stylesheet" href="Feed.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ===== CARD DETAILS ===== */
+    #view-detail .card {
+      position: relative;
+      padding: 40px;
+    }
+    
+    .author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .author img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: var(--border-color);
+    }
+
+    .author span {
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    /* ===== STAT BADGES ===== */
+    .stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .stat-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--border-color);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .stat-badge i {
+      color: var(--primary-color);
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* ===== BUTTONS ===== */
+    .bookmark-btn {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background-color: var(--border-color);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--text-main);
+      transition: background 0.2s;
+    }
+
+    .likebtn {
+      position: absolute;
+      top: 24px;
+      right: 130px;
+      background-color: var(--border-color);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--text-main);
+      transition: background 0.2s;
+    }
+
+    .likebtn:hover, .bookmark-btn:hover {
+      background-color: var(--primary-hover);
+      color: white;
+    }
+    
+    .likebtn:hover i, .bookmark-btn:hover i {
+      color: white;
+    }
+
+    .likebtn i, .bookmark-btn i {
+      color: var(--primary-color);
+    }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border-color);
+      margin: 20px 0;
+    }
+
+    /* ===== CONTENT SECTION ===== */
+    .content-section {
+      display: flex;
+      gap: 30px;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .content-text {
+      flex: 1;
+    }
+
+    .content-text h2 {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .content-text p {
+      font-size: 14px;
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    /* ===== KEYWORD BOX ===== */
+    .keyword-box {
+      width: 250px;
+      flex-shrink: 0;
+    }
+
+    .keyword-box h2 {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .keyword-box .keyword-inner {
+      background-color: var(--border-color);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+
+    .keyword-box p {
+      font-size: 13px;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    /* ===== COMMENT SECTION ===== */
+    .comment-section h2 {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .comment-list {
+      max-height: 200px;
+      overflow-y: auto;
+      margin-bottom: 16px;
+      padding-right: 8px;
+    }
+
+    .comment-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .comment-list::-webkit-scrollbar-thumb {
+      background-color: var(--border-color);
+      border-radius: 10px;
+    }
+
+    .comment-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      background: #fafafa;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .comment-item .avatar {
+      width: 32px;
+      height: 32px;
+      background-color: var(--border-color);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .comment-item p {
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .comment-item p span {
+      font-weight: bold;
+      color: var(--primary-color);
+    }
+
+    /* ===== COMMENT INPUT ===== */
+    .comment-input-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .comment-input {
+      width: 100%;
+      max-width: 500px;
+      padding: 12px 20px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-color);
+      font-size: 14px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .comment-input:focus {
+      border-color: var(--primary-color);
+    }
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <a href="main.html" style="text-decoration:none; color:inherit;">SPU <span>NS</span></a>
+    </div>
+    <div class="search-bar" style="position: relative;">
+      <input type="text" id="search-input" placeholder="ค้นหาวิชา..." autocomplete="off">
+    </div>
+    <div class="nav-icons">
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" style="max-width: 1000px; margin: 0 auto;">
+    <!-- ปุ่มย้อนกลับ -->
+    <button onclick="window.history.back()" class="back-btn">
+      <i class="fa-solid fa-arrow-left"></i> กลับ
+    </button>
+
+    <!-- CARD เนื้อหา จะถูกสร้างโดย detail.js -->
+    <div id="view-detail">
+      <div class="card" id="note-container">
+        <!-- JS generates content here -->
+      </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; align-items:center; justify-content:center; flex-direction:column; backdrop-filter: blur(5px);">
+      <span onclick="closeImageModal()" style="position:absolute; top:20px; right:30px; color:white; font-size:40px; cursor:pointer; font-weight:bold; transition: color 0.2s;" onmouseover="this.style.color='var(--primary-color)'" onmouseout="this.style.color='white'">&times;</span>
+      <img id="fullImage" src="" style="max-width:90%; max-height:80vh; border-radius:12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); object-fit: contain;">
+      <button onclick="downloadImage()" style="margin-top:25px; padding:12px 30px; background:var(--primary-color); color:white; border:none; border-radius:30px; font-weight:bold; cursor:pointer; font-size:16px; display:flex; align-items:center; gap:8px; box-shadow: 0 4px 15px rgba(246,154,189,0.4); transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+          <i class="fa-solid fa-download"></i> ดาวน์โหลดรูปลงเครื่อง
+      </button>
+    </div>
+  </main>
+  
+  <script src="data.js"></script>
+  <script src="detail.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

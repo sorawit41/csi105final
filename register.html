@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - SPU NS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="login-page">
+    <div class="login-container" style="animation: slideUp 0.5s ease-out;">
+        <div class="login-box">
+            <div class="logo" style="justify-content: center; margin-bottom: 10px; font-size: 32px;">SPU <span>NS</span></div>
+            <h2>สร้างบัญชีใหม่</h2>
+            <p>ลงทะเบียนเพื่อเข้าร่วมสังคมแห่งการแบ่งปัน</p>
+            <form id="registerForm">
+                <input type="text" placeholder="ชื่อ นามสกุล" required>
+                <input type="text" placeholder="รหัสนักศึกษา หรือ อีเมล" required>
+                <input type="password" placeholder="รหัสผ่าน" required>
+                <input type="password" placeholder="ยืนยันรหัสผ่าน" required>
+                <button type="submit" class="primary-btn">สมัครสมาชิก</button>
+            </form>
+            <div class="login-footer">
+                มีบัญชีอยู่แล้วใช่ไหม? <a href="login.html">เข้าสู่ระบบเลย</a>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="main.html" style="font-size: 14px; color: var(--cadet-gray); text-decoration: underline;">กลับสู่หน้าหลัก (แขกรับเชิญ)</a>
+            </div>
+        </div>
+    </div>
+    <script src="auth.js"></script>
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            // จำลองการการสมัครเสร็จสิ้น ให้ Login อัตโนมัติ
+            loginUser();
+        });
+    </script>
+</body>
+</html>

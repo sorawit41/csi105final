@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPU NS - หน้าหลัก</title>
+  <link rel="stylesheet" href="Feed.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .sidebar-menu-item {
+      padding: 12px 15px;
+      margin-bottom: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+    .sidebar-menu-item:hover {
+      background: var(--border-color);
+      color: var(--primary-color);
+    }
+    .sidebar-menu-item.active {
+      background: var(--misty-rose);
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <a href="main.html" style="text-decoration:none; color:inherit;">SPU <span>NS</span></a>
+    </div>
+    <div class="search-bar" style="position: relative;">
+      <input type="text" id="search-input" placeholder="ค้นหา..." autocomplete="off" oninput="handleSearch()">
+      <div id="search-dropdown-results" class="search-dropdown"></div>
+    </div>
+    <div class="nav-icons">
+    </div>
+  </header>
+
+  <!-- App Container (Sidebar + Main) -->
+  <div class="app-container">
+    <!-- Sidebar แถบด้านซ้าย -->
+    <aside class="sidebar">
+      <!-- ส่วนเมนูทั่วไป -->
+      <div class="sidebar-menu-item active" id="menu-all-courses" onclick="showAllCourses()">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>รายวิชาทั้งหมด</span>
+      </div>
+      <div class="sidebar-menu-item" id="menu-bookmarks" onclick="showBookmarks()">
+        <i class="fa-solid fa-bookmark"></i>
+        <span>บุ๊กมาร์กของฉัน</span>
+      </div>
+      <div class="sidebar-menu-item" id="menu-favorites" onclick="showFavorites()">
+        <i class="fa-solid fa-heart"></i>
+        <span>รายการโปรด</span>
+      </div>
+
+      <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border-color);">
+
+      <div class="sidebar-header">
+        <i class="fa-solid fa-filter"></i>
+        <span>ตัวกรองรายวิชา</span>
+      </div>
+
+      <div class="filter-group">
+        <label>คณะ</label>
+        <select id="filter-faculty" onchange="handleFacultyChange()"></select>
+      </div>
+
+      <div class="filter-group">
+        <label>สาขาวิชา</label>
+        <select id="filter-major" onchange="handleFilterChange()"></select>
+      </div>
+
+      <div class="filter-group">
+        <label>ชั้นปี</label>
+        <select id="filter-year" onchange="handleFilterChange()">
+          <option value="1">ปี 1</option>
+          <option value="2">ปี 2</option>
+          <option value="3">ปี 3</option>
+          <option value="4">ปี 4</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- page 1: Show major -->
+      <div id="view-courses">
+        <div class="page-header">
+          <h1>รายวิชาเรียน</h1>
+          <p id="course-subtitle"></p>
+        </div>
+
+        <!-- box major -->
+        <div id="courses-grid" class="courses-grid"></div>
+
+        <!-- not found major -->
+        <div id="courses-empty" class="hidden" style="
+              text-align: center;
+              padding: 60px;
+              border: 1px dashed var(--text-muted);
+              border-radius: 16px;
+              background: white;
+            ">
+          <p>ไม่พบรายวิชาในระบบ</p>
+        </div>
+      </div>
+
+      <!-- หน้า 2: แสดงโพสต์สรุปของวิชา (รูปแบบ Card) -->
+      <div id="view-notes" class="hidden">
+        <button onclick="showAllCourses()" class="back-btn" id="btn-back-courses">
+          <i class="fa-solid fa-arrow-left"></i> กลับหน้ารายวิชา
+        </button>
+
+        <div class="course-banner" id="notes-banner" style="display:flex;">
+          <div>
+            <div id="selected-course-code" class="card-tag" style="margin-bottom: 10px"></div>
+            <h1 id="selected-course-name" style="margin: 0 0 5px 0; color: var(--text-main)"></h1>
+            <p id="selected-course-desc" style="color: var(--text-muted); font-size: 14px; margin: 0">
+              แหล่งรวมสรุป ข้อสอบเก่า และเลกเชอร์
+            </p>
+          </div>
+          <button onclick="openUploadModal()" class="btn-upload" id="btn-upload-note">
+            <i class="fa-solid fa-square-plus"></i> โพสต์สรุป
+          </button>
+        </div>
+
+        <!-- ฟีดโพสต์สรุป (ใช้ Grid คลาส .note-container) -->
+        <div id="notes-feed" class="note-container"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal ป๊อปอัปสำหรับโพสต์เนื้อหา -->
+  <div id="upload-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 style="color: var(--text-main);">สร้างโพสต์ใหม่</h3>
+        <button onclick="closeUploadModal()" class="close-btn">
+          &times;
+        </button>
+      </div>
+
+      <form onsubmit="handlePostSubmit(event)" class="modal-body">
+        <div class="form-group">
+          <label>อัปโหลดรูปภาพหน้าปกสรุป</label>
+          <input id="input-image-file" type="file" accept="image/*" />
+          <input id="input-image-url" type="text" placeholder="หรือใส่ URL รูปภาพ..." style="margin-top: 5px;" />
+        </div>
+
+        <div class="form-group">
+          <label>แนบไฟล์เอกสาร (PDF, DOCX ฯลฯ)</label>
+          <input id="input-document-file" type="file" accept=".pdf,.doc,.docx" />
+        </div>
+
+        <div class="form-group">
+          <label>เนื้อหา</label>
+          <textarea id="input-caption" placeholder="สรุปเนื้อหาที่นี่..." rows="4" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>ระดับความยาก</label>
+          <select id="input-level">
+            <option value="ง่าย">ง่าย</option>
+            <option value="ปานกลาง" selected>ปานกลาง</option>
+            <option value="ยาก">ยาก</option>
+          </select>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" onclick="closeUploadModal()" class="btn-secondary">
+            ยกเลิก
+          </button>
+          <button type="submit" class="btn-submit">โพสต์แชร์</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

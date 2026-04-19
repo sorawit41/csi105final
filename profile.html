@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - SPU NS</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Navbar -->
+    <header>
+        <div class="logo">
+           <a href="main.html" style="text-decoration:none; color:inherit;">SPU <span>NS</span></a>
+        </div>
+        <div class="search-bar" style="position: relative;">
+            <input type="text" id="search-input" placeholder="ค้นหา..." autocomplete="off">
+            <div id="search-dropdown-results" class="search-dropdown"></div>
+        </div>
+        <div class="nav-icons" style="display: flex; align-items: center; gap: 15px;">
+            <!-- auth.js will populate this -->
+        </div>
+    </header>
+
+    <main class="main-container">
+        
+        <!-- Profile Header (Injected by JS) -->
+        <div id="profileHeader"></div>
+
+        <!-- Note Filtering Tabs -->
+        <div style="display: flex; gap: 20px; border-bottom: 2px solid var(--border-color); margin-bottom: 30px; justify-content: center;">
+            <div id="tabMyNotes" style="padding: 12px 30px; cursor: pointer; font-weight: 700; border-radius: 20px 20px 0 0; transition: all 0.2s;">โน้ตของฉัน</div>
+            <div id="tabSavedNotes" style="padding: 12px 30px; cursor: pointer; font-weight: 700; border-radius: 20px 20px 0 0; transition: all 0.2s; color: var(--text-muted);">เซฟไว้</div>
+        </div>
+
+        <!-- Main Notes Grid -->
+        <div id="profileMasonryGrid" class="premium-grid"></div>
+
+        <!-- History Section -->
+        <div id="historySection" style="display: none; margin-top: 50px; padding-top: 30px; border-top: 1px solid var(--border-color);">
+            <div class="section-title" style="font-size: 24px; font-weight: 700; color: #333; margin-bottom: 25px; display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-clock-rotate-left" style="color: var(--cyclamen);"></i> เพิ่งเข้าชมล่าสุด
+            </div>
+            <div id="historyMasonryGrid" class="premium-grid"></div>
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="auth.js"></script>
+    <script src="profile.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>

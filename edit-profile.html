@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - SPU NS</title>
+    <!-- ไฟล์ CSS หลัก -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font และ Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body style="font-family: 'Sarabun', sans-serif; margin: 0; padding: 0;">
+    <header style="background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.03); position: sticky; top: 0; z-index: 100;">
+        <div class="logo" style="padding: 15px 20px;">
+            <a href="main.html" style="text-decoration:none; color:inherit; font-weight: 700; font-size: 24px;">SPU <span style="color: var(--amaranth-pink, #F69ABD);">NS</span></a>
+        </div>
+        <div class="nav-icons">
+            <!-- Auth.js จะแทรกเมนูอัตโนมัติ -->
+        </div>
+    </header>
+
+    <div class="main-container" style="display: flex; justify-content: center; align-items: center; min-height: calc(100vh - 70px); padding: 40px 20px; box-sizing: border-box;">
+        
+        <!-- กล่อง Form หลัก -->
+        <div class="upload-container" style="background: white; border-radius: 28px; padding: 40px 35px; width: 100%; max-width: 480px; box-shadow: 0 15px 35px rgba(246,154,189,0.12), 0 5px 15px rgba(0,0,0,0.03); border: 1px solid rgba(246,154,189,0.15);">
+            
+            <div style="text-align: center; margin-bottom: 35px;">
+                <h2 style="color: #222; font-size: 26px; font-weight: 700; margin: 0; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                    แก้ไขโปรไฟล์ 
+                    <i data-lucide="user-pen" style="color:var(--amaranth-pink, #F69ABD); width:28px; height:28px;"></i>
+                </h2>
+                <p style="color: #888; font-size: 14px; margin-top: 8px;">ปรับแต่งข้อมูลส่วนตัวให้เป็นสไตล์ของคุณ</p>
+            </div>
+
+            <form id="editProfileForm">
+                
+                <div class="form-group" style="text-align: center; margin-bottom: 30px;">
+                    <label style="display: block; font-weight: 600; color: #444; margin-bottom: 15px; font-size: 15px;">รูปโปรไฟล์</label>
+                    <div style="position: relative; display: inline-block;">
+                        <!-- กรอบรูป -->
+                        <img src="" id="editAvatarPreview" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 4px solid white; outline: 3px solid var(--amaranth-pink, #F69ABD); box-shadow: 0 8px 20px rgba(246,154,189,0.25); transition: transform 0.3s ease; background-color: #f0f0f0;">
+                        <!-- ปุ่มอัปโหลด -->
+                        <label for="editProfileImageFile" style="position: absolute; bottom: 0; right: 0; background: var(--cyclamen, #FE5D9F); color: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 3px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.15); transition: transform 0.2s;">
+                            <i data-lucide="camera" style="width: 18px; height: 18px;"></i>
+                        </label>
+                    </div>
+                    <input type="file" id="editProfileImageFile" accept="image/*" style="display: none;">
+                    <input type="hidden" id="editProfileImage">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 25px;">
+                    <label style="display: block; font-weight: 600; color: #444; margin-bottom: 8px; font-size: 15px;">ชื่อผู้ใช้งาน</label>
+                    <input type="text" id="editUsername" placeholder="กรอกชื่อผู้ใช้งานของคุณ" required style="width: 100%; padding: 15px 20px; border-radius: 12px; border: 1.5px solid #eaeaea; background: #fafafa; font-size: 15px; transition: all 0.2s; box-sizing: border-box; color: #333; outline: none; font-family: inherit;">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 35px;">
+                    <label style="display: block; font-weight: 600; color: #444; margin-bottom: 8px; font-size: 15px;">คำแนะนำตัว (Bio)</label>
+                    <textarea id="editBio" placeholder="บอกเล่าเรื่องราวของคุณสักนิด..." required style="width: 100%; padding: 15px 20px; border-radius: 12px; border: 1.5px solid #eaeaea; background: #fafafa; font-size: 15px; min-height: 110px; resize: none; transition: all 0.2s; box-sizing: border-box; font-family: inherit; color: #333; outline: none;"></textarea>
+                </div>
+
+                <!-- ปุ่ม Submit แบบ Gradient -->
+                <button type="submit" class="primary-btn" id="saveBtn" style="width: 100%; padding: 16px; border-radius: 14px; background: linear-gradient(135deg, var(--amaranth-pink, #F69ABD), #FF8EAF); color: white; font-weight: 700; font-size: 16px; border: none; cursor: pointer; box-shadow: 0 6px 15px rgba(246,154,189,0.3); transition: transform 0.2s, box-shadow 0.2s;">
+                    บันทึกการเปลี่ยนแปลง
+                </button>
+                
+                <div style="margin-top: 25px; text-align: center;">
+                    <a href="javascript:history.back()" style="color: #999; text-decoration: none; font-size: 15px; font-weight: 500; transition: color 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px; border-radius: 8px;">
+                        <i data-lucide="arrow-left" style="width: 18px; height: 18px;"></i> ยกเลิกและย้อนกลับ
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const user = getCurrentUser();
+
+            // นำข้อมูลลงฟอร์ม
+            if(user) {
+                document.getElementById('editUsername').value = user.username || '';
+                document.getElementById('editBio').value = user.bio || '';
+                document.getElementById('editProfileImage').value = user.profileImage || '';
+                document.getElementById('editAvatarPreview').src = user.profileImage || 'https://via.placeholder.com/130';
+            }
+            if (window.lucide) lucide.createIcons();
+
+            // File Upload logic
+            const imageInputFile = document.getElementById('editProfileImageFile');
+            const hiddenImageInput = document.getElementById('editProfileImage');
+            const avatarPreview = document.getElementById('editAvatarPreview');
+            
+            imageInputFile.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        const base64Str = event.target.result;
+                        avatarPreview.src = base64Str;
+                        hiddenImageInput.value = base64Str;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Effect ให้ช่อง Input สวยๆ (แทน :focus, :hover ใน CSS)
+            const inputs = document.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.style.borderColor = 'var(--amaranth-pink, #F69ABD)';
+                    this.style.backgroundColor = '#fff';
+                    this.style.boxShadow = '0 0 0 4px rgba(246,154,189,0.15)';
+                });
+                input.addEventListener('blur', function() {
+                    this.style.borderColor = '#eaeaea';
+                    this.style.backgroundColor = '#fafafa';
+                    this.style.boxShadow = 'none';
+                });
+            });
+
+            // Hover effect ของปุ่ม
+            const saveBtn = document.getElementById('saveBtn');
+            saveBtn.addEventListener('mouseenter', () => {
+                saveBtn.style.transform = 'translateY(-2px)';
+                saveBtn.style.boxShadow = '0 8px 20px rgba(246,154,189,0.4)';
+            });
+            saveBtn.addEventListener('mouseleave', () => {
+                saveBtn.style.transform = 'translateY(0)';
+                saveBtn.style.boxShadow = '0 6px 15px rgba(246,154,189,0.3)';
+            });
+
+            // กด submit
+            document.getElementById('editProfileForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                updateCurrentUser({
+                    username: document.getElementById('editUsername').value,
+                    bio: document.getElementById('editBio').value,
+                    profileImage: document.getElementById('editProfileImage').value
+                });
+                alert('แก้ไขโปรไฟล์สำเร็จแล้ว!');
+                window.location.href = 'profile.html';
+            });
+        });
+    </script>
+</body>
+
+</html>
